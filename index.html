@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shoulder Planning Demo</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="toolbar">
+        <div class="brand">Shoulder Planning</div>
+
+        <div class="group" id="tool-group">
+          <button data-tool="navigate" class="active" title="Orbit / pan / zoom (Esc)">Navigate</button>
+          <button data-tool="distance" title="Click two points on the model">Distance</button>
+          <button data-tool="angle" title="Click three points; the second is the vertex">Angle</button>
+          <button data-tool="translate" title="Move the selected implant (gizmo)">Move</button>
+          <button data-tool="rotate" title="Rotate the selected implant (gizmo)">Rotate</button>
+        </div>
+
+        <div class="group" id="view-group">
+          <button data-view="anterior">Anterior</button>
+          <button data-view="posterior">Posterior</button>
+          <button data-view="lateral">Lateral</button>
+          <button data-view="medial">Medial</button>
+          <button data-view="superior">Superior</button>
+          <button data-view="fit">Fit</button>
+        </div>
+
+        <div class="group">
+          <label class="file-button">
+            Load STL
+            <input id="stl-input" type="file" accept=".stl" hidden />
+          </label>
+          <button id="reset-model" title="Back to the placeholder anatomy">Placeholder</button>
+        </div>
+      </header>
+
+      <aside class="panel left">
+        <section>
+          <h3>Model</h3>
+          <div id="model-info" class="info"></div>
+          <label class="row">Opacity
+            <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.9" />
+          </label>
+          <div id="part-list"></div>
+          <label class="row check"><input id="wireframe" type="checkbox" /> Wireframe</label>
+          <label class="row check"><input id="center-stl" type="checkbox" /> Centre STL at origin on load</label>
+        </section>
+        <section>
+          <h3>Coordinate system</h3>
+          <label class="row check"><input id="show-axes" type="checkbox" checked /> Global axes</label>
+          <label class="row check"><input id="show-implant-axes" type="checkbox" checked /> Implant axes</label>
+          <label class="row check"><input id="show-grid" type="checkbox" checked /> Grid</label>
+          <div class="info">X lateral · Y superior · Z anterior (mm)</div>
+        </section>
+      </aside>
+
+      <main id="viewport" class="viewport">
+        <div id="drop-hint" class="drop-hint" hidden>Drop an STL file to load it</div>
+      </main>
+
+      <aside class="panel right">
+        <section>
+          <h3>Measurements</h3>
+          <ul id="measurement-list" class="measurements"></ul>
+          <button id="clear-measurements">Clear all</button>
+        </section>
+        <section>
+          <h3>Implant</h3>
+          <label class="row">Component
+            <select id="implant-select"></select>
+          </label>
+          <label class="row check"><input id="implant-visible" type="checkbox" checked /> Visible</label>
+          <div class="grid-title">Position (mm)</div>
+          <div class="xyz" id="pos-inputs">
+            <input type="number" data-axis="x" step="0.5" />
+            <input type="number" data-axis="y" step="0.5" />
+            <input type="number" data-axis="z" step="0.5" />
+          </div>
+          <div class="grid-title">Rotation (° Euler XYZ)</div>
+          <div class="xyz" id="rot-inputs">
+            <input type="number" data-axis="x" step="1" />
+            <input type="number" data-axis="y" step="1" />
+            <input type="number" data-axis="z" step="1" />
+          </div>
+          <button id="implant-reset">Reset implant</button>
+        </section>
+      </aside>
+
+      <footer class="status">
+        <span id="status-tool">Navigate</span>
+        <span id="status-hint"></span>
+        <span id="status-point" class="mono"></span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
